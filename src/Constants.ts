@@ -39,7 +39,7 @@ export const PROJECTS: {
     category: "fullstack",
     status: "active",
     summary:
-      "A free library of Hindu scripture readers in Hindi and English. Sixteen readers, from the Gita, Ramayana and Mahabharata to the Rigveda, Upanishads and Puranas, sit under one home page with a classification index of 59 texts.",
+      "A free library of Hindu scripture readers in Hindi and English. Sixteen readers, from the Gita, Ramayana and Mahabharata to the Rigveda, Upanishads and Puranas, sit under one home page with a classification index of 59 texts. I built it with AI at every stage: Claude Code and custom Claude skills for the code, text and data work, and AI models for the narration and artwork.",
     highlight:
       "Each reader is its own app in a Turborepo monorepo, all on one shared core, so a new book is mostly data and config rather than new code.",
     features: [
@@ -47,6 +47,7 @@ export const PROJECTS: {
       "Audio narration with highlighted lines, plus illustrations, character pages and maps for the epics",
       "Installable as an app and readable offline, with the library caching itself for later",
       "Beginner paths that suggest where to start, and a classification tree of the Shruti and Smriti canon",
+      "How AI built it: Claude skills turn scanned editions into verse data, write the scene scripts for illustrations, run the narration pipeline and check each release. The voice is an open-source Indic text-to-speech model, with Whisper catching mistakes in the audio",
     ],
     techStack: [
       "React",
