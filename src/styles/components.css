@@ -899,6 +899,15 @@
   border: 1px solid var(--border-soft);
   background: var(--tint-b);
 }
+.featured + .featured {
+  margin-top: 24px;
+}
+.featured.reverse {
+  grid-template-columns: 1.1fr 1fr;
+}
+.featured.reverse .featured-shot {
+  order: -1;
+}
 .featured-copy {
   display: flex;
   flex-direction: column;
@@ -1317,9 +1326,13 @@
   .float-chip {
     display: none;
   }
-  .featured {
+  .featured,
+  .featured.reverse {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+  .featured.reverse .featured-shot {
+    order: 0;
   }
   .role {
     grid-template-columns: 1fr;

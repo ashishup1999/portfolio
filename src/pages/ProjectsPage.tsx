@@ -9,11 +9,20 @@ import {
 } from "../Constants";
 import { ProjectArt } from "../components/ui/ProjectArt";
 import elementStackShot from "../assets/projects/elementstack.jpg";
-
-const featured = PROJECTS.find((p) => p.status === "active" && p.url);
-const rest = PROJECTS.filter((p) => p !== featured);
+import itihasaKoshaShot from "../assets/projects/itihasakosha.jpg";
 
 type Project = (typeof PROJECTS)[number];
+
+const SHOTS: Record<string, string> = {
+  ItihasaKosha: itihasaKoshaShot,
+  "Element Stack": elementStackShot,
+};
+
+const featured = PROJECTS.filter(
+  (p) => p.status === "active" && p.url && SHOTS[p.name],
+);
+const rest = PROJECTS.filter((p) => !featured.includes(p));
+const hostOf = (url: string) => new URL(url).host;
 
 const ProjectCard = ({ project }: { project: Project }) => (
   <Card
@@ -83,7 +92,7 @@ const ProjectsPage = () => {
             I&apos;ve built
           </h1>
           <p className="lead">
-            One project in active development, plus earlier full-stack and
+            Two projects in active development, plus earlier full-stack and
             machine learning work.
           </p>
         </div>
@@ -102,47 +111,50 @@ const ProjectsPage = () => {
         </div>
       </section>
 
-      {featured && matches(featured.category) && (
-        <section className="featured">
-          <div className="featured-copy">
-            <div className="featured-meta">
-              <Chip tone="orange">
-                <i className="dot" />
-                {featured.status === "active" ? "In progress" : "Archived"}
-              </Chip>
-              <span className="label">{featured.tag}</span>
+      {featured
+        .filter((p) => matches(p.category))
+        .map((p, i) => (
+          <section
+            key={p.name}
+            className={`featured${i % 2 ? " reverse" : ""}`}
+          >
+            <div className="featured-copy">
+              <div className="featured-meta">
+                <Chip tone="orange">
+                  <i className="dot" />
+                  {p.status === "active" ? "In progress" : "Archived"}
+                </Chip>
+                <span className="label">{p.tag}</span>
+              </div>
+              <h2 className="h2">{p.name}</h2>
+              <p className="lead">{p.summary}</p>
+              <ul className="feature-list">
+                {p.features?.map((f) => (
+                  <li key={f}>{f}</li>
+                ))}
+              </ul>
+              <div className="chip-wrap">
+                {p.techStack.map((t) => (
+                  <Chip key={t}>{t}</Chip>
+                ))}
+              </div>
+              <div className="hero-actions">
+                {p.url && (
+                  <Button href={p.url}>Visit {p.name} &rarr;</Button>
+                )}
+              </div>
             </div>
-            <h2 className="h2">{featured.name}</h2>
-            <p className="lead">{featured.summary}</p>
-            <ul className="feature-list">
-              {featured.features?.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            <div className="chip-wrap">
-              {featured.techStack.map((t) => (
-                <Chip key={t}>{t}</Chip>
-              ))}
+            <div className="featured-shot">
+              <div className="browser-bar">
+                <i />
+                <i />
+                <i />
+                <span className="mono">{p.url && hostOf(p.url)}</span>
+              </div>
+              <img src={SHOTS[p.name]} alt={`${p.name} home page`} />
             </div>
-            <div className="hero-actions">
-              {featured.url && (
-                <Button href={featured.url}>
-                  Visit {featured.name} &rarr;
-                </Button>
-              )}
-            </div>
-          </div>
-          <div className="featured-shot">
-            <div className="browser-bar">
-              <i />
-              <i />
-              <i />
-              <span className="mono">elementstack.vercel.app</span>
-            </div>
-            <img src={elementStackShot} alt={`${featured.name} home page`} />
-          </div>
-        </section>
-      )}
+          </section>
+        ))}
 
       {others.length > 0 && (
         <section className="stack-gap">

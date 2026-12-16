@@ -34,6 +34,36 @@ export const PROJECTS: {
   resume?: string[];
 }[] = [
   {
+    name: "ItihasaKosha",
+    tag: "Scripture readers",
+    category: "fullstack",
+    status: "active",
+    summary:
+      "A free library of Hindu scripture readers in Hindi and English. Sixteen readers, from the Gita, Ramayana and Mahabharata to the Rigveda, Upanishads and Puranas, sit under one home page with a classification index of 59 texts.",
+    highlight:
+      "Each reader is its own app in a Turborepo monorepo, all on one shared core, so a new book is mostly data and config rather than new code.",
+    features: [
+      "Over 142,000 verses and 1,001 Purana chapters, each reader with search, bookmarks and a reading plan",
+      "Audio narration with highlighted lines, plus illustrations, character pages and maps for the epics",
+      "Installable as an app and readable offline, with the library caching itself for later",
+      "Beginner paths that suggest where to start, and a classification tree of the Shruti and Smriti canon",
+    ],
+    techStack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Turborepo",
+      "Vitest",
+      "Cloudflare Pages",
+      "PWA",
+      "Python",
+    ],
+    url: "https://itihasakosha.pages.dev/",
+    resume: [
+      "Built a Hindi and English library of 16 scripture readers (142,000+ verses) on a shared Turborepo core, with audio narration, search and offline use.",
+    ],
+  },
+  {
     name: "Element Stack",
     tag: "Frontend interview prep",
     category: "fullstack",
@@ -341,7 +371,7 @@ export const EXPLORE = [
     to: "/projects",
     title: "Projects",
     note: "What I'm building now, plus earlier full-stack and machine learning work.",
-    preview: ["Element Stack", "Code Editor", "Samvad"],
+    preview: ["ItihasaKosha", "Element Stack", "Code Editor"],
     color: "#ff9a52",
   },
   {
